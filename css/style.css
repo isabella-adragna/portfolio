@@ -153,7 +153,7 @@ form.cf{display:grid;gap:1.6rem}
 #dock a:hover::after,#dock a:focus-visible::after{opacity:1;translate:-50% 0}
 #dock a::before{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:0;transform:scale(0);transition:.4s cubic-bezier(.3,1.8,.6,1)}
 #dock a[aria-current=true]::before{opacity:1;transform:scale(1)}
-@media(max-width:767px){#dock a{width:42px;height:42px;font-size:1.3rem}}
+@media(max-width:767px){#dock a{width:44px;height:44px;font-size:1.3rem}#dock{gap:.15rem;padding:.45rem .5rem}}
 #egg{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000d;font:italic clamp(2rem,8vw,5rem) var(--disp);color:var(--ac);text-align:center;padding:2rem}
 
 /* ===== case studies ===== */
@@ -186,10 +186,13 @@ figcaption{margin-top:.5rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1,.hero .lede{transform:none;opacity:1}}
 
 /* hero centered */
-.hero-g{grid-template-columns:1fr;justify-items:center;text-align:center}.hero h1{max-width:15ch}.hero .lede{margin-inline:auto}.hero .tools{justify-content:center}
+.hero-g{grid-template-columns:1fr;justify-items:center;text-align:center}.hero h1{max-width:15ch;margin-inline:auto}.hero .lede{margin-inline:auto}.hero .tools{justify-content:center}
 
 /* subheaders: instrument serif, upright (h1 + wordmark stay italic) */
 h2.disp,h3.disp{font-style:normal}
 #dock a svg{width:26px;height:26px;display:block}@media(max-width:767px){#dock a svg{width:23px;height:23px}}
 
 .btn svg{width:16px;height:16px;flex:none}
+
+/* mobile: pack the project filters tighter */
+@media(max-width:575px){.btn.f{padding:.6rem .85rem;font-size:.8rem}.pg .tools{gap:.5rem}}
