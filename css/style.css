@@ -97,9 +97,9 @@ section.pg{padding:clamp(2.5rem,6vw,4.5rem) 0}
 .tile:hover .tg,.tile:focus-visible .tg,.tile.on .tg{border-color:var(--ac);box-shadow:var(--sh)}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px)}.tile:hover .th img.m{transform:scale(1.07)}
 .tile.poster .th img.m,.stage.poster .sg img.m{object-fit:cover;object-position:center 30%}
-/* tablet and phone: the split view stacks. the big preview keeps its job as the featured project
-   for whichever filter is active, and the index runs underneath it. */
-@media(max-width:991px){.gal{grid-template-columns:1fr;gap:1.6rem}.stage{position:static}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tablet and phone: no room for a split view, and the featured card only repeats the first
+   tile underneath it. the index carries the page on its own. */
+@media(max-width:991px){.gal{grid-template-columns:1fr}.stage{display:none}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.idx{grid-template-columns:1fr}}
 
 /* ===== about ===== */
@@ -298,4 +298,18 @@ h2.disp,h3.disp{font-style:normal}
  .card.in .arrow{transform:translate(3px,-3px) scale(1.12);color:var(--ac)}
  .tile.in,.card.in{opacity:1}
  .tile.in .tg{border-color:var(--ac);box-shadow:var(--sh)}
+}
+
+/* ===== contact form on a phone =====
+   underlined fields vanish against the page on a small screen, so the form becomes its own
+   panel and every field gets a visible box to tap into. */
+@media(max-width:767px){
+ .cf{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:1.15rem 1rem 1.25rem;margin-top:1.8rem}
+ .cf .fld{gap:.3rem}
+ .fld input,.fld textarea{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:.72rem .8rem}
+ .fld input:focus,.fld textarea:focus{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac2)}
+ .fld [aria-invalid=true]{border-color:#c77}
+ .fld label{font-size:.78rem}
+ .cf .tools{margin-top:.2rem}
+ #send{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 }
