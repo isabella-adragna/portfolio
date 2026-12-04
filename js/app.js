@@ -23,7 +23,7 @@ const Stars=(()=>{
  const hit=(s,lx,ly)=>{const mx=Math.floor(lx/4),my=Math.floor(ly/4);if(mx<0||my<0||mx>=s.mw||my>=s.mh)return false;const k=my*s.mw+mx;return(s.m[k>>3]>>(7-(k&7)))&1};
  const hitTol=(s,lx,ly)=>hit(s,lx,ly)||hit(s,lx+4,ly)||hit(s,lx-4,ly)||hit(s,lx,ly+4)||hit(s,lx,ly-4);
  function layout(){
-  dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;inst=[];
+  dpr=Math.min(devicePixelRatio||1,innerWidth<768?1.5:2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;inst=[];
   const cols=Math.ceil(innerWidth/D.tw)+1,rows=Math.ceil(innerHeight/D.th)+1;
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)D.stars.forEach((s,i)=>{
    const x=c*D.tw+s.x,y=r*D.th+s.y;if(x>innerWidth||y>innerHeight||x+s.w<0||y+s.h<0)return;
@@ -52,8 +52,10 @@ const Stars=(()=>{
 Stars.init();
 
 /* ===== project thumbs / home grid ===== */
+/* one <img>: phones pull the -sm file, wide screens the full one; width/height stop the page jumping */
+const pic=(k,cls,alt)=>{const d=DIM[k],s=IMG_SM[k];return`<img${cls?` class="${cls}"`:''} src="${IMG[k]}"${s?` srcset="${s} 700w, ${IMG[k]} 1400w" sizes="(max-width:991px) 100vw, 760px"`:''}${d?` width="${d[0]}" height="${d[1]}"`:''} alt="${alt||''}" loading="lazy">`};
 const th=(p,full)=>{if(!p.th)return`<div class="th txt" aria-hidden="true">${p.t}</div>`;
- return`<div class="th" aria-hidden="true"><img class="m" src="${IMG[p.th[0]]}" alt="" loading="lazy">${p.th[1]&&full!==0?`<img class="s" src="${IMG[p.th[1]]}" alt="" loading="lazy">`:''}</div>`};
+ return`<div class="th" aria-hidden="true">${pic(p.th[0],'m')}${p.th[1]&&full!==0?pic(p.th[1],'s'):''}</div>`};
 $('#work').innerHTML=PRJ.filter(p=>p.home).map(p=>`<a class="card" href="#${p.id}"><div class="face"><div class="img"><span>${th(p)}</span></div><div class="info"><div><h3 class="disp">${p.t}</h3><span class="cat">${p.c}</span></div><span class="arrow" aria-hidden="true">↗</span></div></div></a>`).join('');
 $$('#work .th').forEach(t=>{t.style.cssText='position:absolute;inset:0'});
 
@@ -83,13 +85,13 @@ $('#dl').href='assets/Isabella_Adragna_Resume_2026-27.pdf';
 /* ===== case studies ===== */
 const lb=document.createElement('dialog');lb.id='lb';lb.setAttribute('aria-label','enlarged image');lb.innerHTML='<button type="button" aria-label="close image">✕</button><img alt="">';document.body.append(lb);
 lb.onclick=()=>lb.close();$('button',lb).onclick=e=>{e.stopPropagation();lb.close()};
-const fig=(k,a,c)=>`<figure><button class="zoom" type="button" data-k="${k}" data-a="${a}" aria-label="enlarge image: ${a}"><img src="${IMG[k]}" alt="${a}" loading="lazy"></button>${c?`<figcaption class="lbl">${c}</figcaption>`:''}</figure>`;
+const fig=(k,a,c)=>`<figure><button class="zoom" type="button" data-k="${k}" data-a="${a}" aria-label="enlarge image: ${a}">${pic(k,'',a)}</button>${c?`<figcaption class="lbl">${c}</figcaption>`:''}</figure>`;
 const ORDER=PRJ.map(p=>p.id);
 function pn(id){const i=ORDER.indexOf(id),pv=PRJ[(i-1+ORDER.length)%ORDER.length],nx=PRJ[(i+1)%ORDER.length];
  return`<nav class="cs-nav" aria-label="previous and next project"><a href="#${pv.id}"><span class="lbl">previous</span><br><span class="disp">← ${pv.t}</span></a><a class="r" href="#${nx.id}"><span class="lbl">next</span><br><span class="disp">${nx.t} →</span></a></nav>`}
 function zoomInit(c){$$('.zoom',c).forEach(b=>b.onclick=()=>{$('img',lb).src=IMG[b.dataset.k];$('img',lb).alt=b.dataset.a;lb.showModal()})}
 function renderCase(id){const c=CASES[id],S=c.sec.map((s,i)=>({...s,id:'s'+i,n:String(i+1).padStart(2,'0')}));
- const hero=c.hero.set?`<div class="hset">${c.hero.set.map(k=>`<img src="${IMG[k]}" alt="" loading="lazy">`).join('')}</div><span class="vh">${c.hero.a}</span>`:fig(c.hero.k,c.hero.a);
+ const hero=c.hero.set?`<div class="hset">${c.hero.set.map(k=>pic(k)).join('')}</div><span class="vh">${c.hero.a}</span>`:fig(c.hero.k,c.hero.a);
  $('#case').innerHTML=`<div class="prog" id="prog"></div><div class="wrap"><a class="back" href="#projects">← projects</a></div><div class="cs-hero">${hero}</div>
  <div class="wrap cs"><p class="lbl">${c.cat} · ${c.year}</p><h1 class="disp">${c.title} <span>${c.sub}</span></h1><p class="cs-lede">${c.intro}</p>
  ${c.glance?`<dl class="glance" aria-label="at a glance">${c.glance.map(f=>`<div><dt class="lbl">${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}
