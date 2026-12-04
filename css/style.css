@@ -194,8 +194,17 @@ h2.disp,h3.disp{font-style:normal}
 
 .btn svg{width:16px;height:16px;flex:none}
 
-/* mobile: pack the project filters tighter */
-@media(max-width:575px){.btn.f{padding:.6rem .85rem;font-size:.8rem}.pg .tools{gap:.5rem}}
+/* ===== project filters on a phone =====
+   one swipeable row instead of four stacked lines of pills, with the row bled to the screen edge
+   so it reads as a strip you can push sideways. */
+@media(max-width:767px){
+ #v-projects .ph-h>.tools{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.45rem;
+  scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin-inline:calc(50% - 50vw);padding:.15rem max(1.25rem,calc(50vw - 50%)) .5rem;
+  mask-image:linear-gradient(90deg,transparent 0,#000 1.1rem,#000 calc(100% - 1.1rem),transparent 100%)}
+ #v-projects .ph-h>.tools::-webkit-scrollbar{display:none}
+ #v-projects .btn.f{flex:0 0 auto;scroll-snap-align:start;padding:.5rem .85rem;font-size:.78rem;min-height:38px}
+}
 
 /* mobile: stack the contact rows instead of pinning values to the right edge */
 @media(max-width:575px){.ct dl>div{display:grid;gap:.1rem;justify-items:start}.ct dd{overflow-wrap:anywhere}}
@@ -257,3 +266,36 @@ h2.disp,h3.disp{font-style:normal}
 }
 /* keep the whole fanned stack inside the screen so no polaroid gets clipped */
 @media(max-width:575px){.pol:nth-child(1){--x:-6%}.pol:nth-child(3){--x:6%}}
+
+/* home footer: quieter and stacked on a phone */
+@media(max-width:575px){
+ .hfoot{margin-top:2.2rem;padding-top:1.1rem;gap:.35rem;flex-direction:column;align-items:flex-start}
+ .hfoot .disp{font-size:1.1rem}
+ .hfoot .ul{font-size:.85rem;word-break:break-word}
+}
+
+/* ===== about on a phone =====
+   desktop runs text beside the photos; on a phone that stacks into a wall of words with the
+   pictures stranded at the end. here the composition alternates instead: headline, who i am,
+   the photographs, what i do outside of it, then what is playing. */
+@media(max-width:767px){
+ .about{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ .about>div{display:contents}
+ .about h1{order:1;margin:0 0 1rem;font-size:clamp(1.6rem,7.4vw,2.1rem);max-width:18ch}
+ .about>div>p:first-of-type{order:2;margin:0}
+ .about .stack{order:3;margin:2.1rem 0 .6rem;height:clamp(330px,97vw,440px);padding-bottom:2.2rem}
+ .about>div>p:nth-of-type(2){order:4;margin:1.4rem 0 0}
+ .about .player{order:5;margin:1.8rem 0 0;max-width:none}
+ /* the fan needs room of its own now that it sits mid-page */
+ .about .stack{display:grid;place-items:center;position:relative}
+ .about .stack::after{content:"tap to flip through";position:absolute;left:0;right:0;bottom:0;
+  text-align:center;font:400 .72rem var(--dot);color:var(--tx2);letter-spacing:.04em}
+}
+/* ===== in view =====
+   a finger never hovers, so the card passing the middle of the screen takes the active state. */
+@media(hover:none){
+ .card.in .face{box-shadow:0 18px 38px #0006;border-color:var(--tx2)}
+ .card.in .arrow{transform:translate(3px,-3px) scale(1.12);color:var(--ac)}
+ .tile.in,.card.in{opacity:1}
+ .tile.in .tg{border-color:var(--ac);box-shadow:var(--sh)}
+}

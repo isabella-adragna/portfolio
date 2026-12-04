@@ -84,6 +84,14 @@ show('klutch');
 $$('.f').forEach(b=>b.onclick=()=>{$$('.f').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;let first=null;
  $$('li',idx).forEach(li=>{const hide=f!=='all'&&!li.dataset.g.split(' ').includes(f);li.hidden=hide;if(!hide&&!first)first=li});if(first)show($('.tile',first).dataset.id)});
 
+/* ===== in view =====
+   on touch there is no hover, so whichever card is crossing the middle of the screen gets the
+   active treatment as you scroll. one observer, no scroll handler. */
+if(!CAN_HOVER&&'IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});
+ $$('.card,.tile').forEach(el=>io.observe(el));
+}
+
 /* ===== polaroids ===== */
 const sk=$('.stack');$$('.pol',sk).forEach(p=>p.onclick=()=>sk.prepend(sk.lastElementChild));
 
