@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,CAN_HOVER=matchMedia('(hover:hover)').matches;
 const EMAIL='isabella.adragna@uconn.edu';
 /* contact form: paste a Formspree (or similar) endpoint here, e.g. 'https://formspree.io/f/xxxxxxx'. leave '' until configured. */
-const FORM_ENDPOINT='';
+const FORM_ENDPOINT='https://formspree.io/f/xkjbwagd';
 
 /* ===== theme ===== */
 const root=document.documentElement,tb=$('#theme');
