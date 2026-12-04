@@ -20,3 +20,8 @@ open `index.html` in a browser (no build step, no dependencies). fonts load from
 1. drop the image(s) in `assets/images/` and add a key to `IMG`, `IMG_SM` and `DIM` in `js/images.js` (a 700px copy named `<key>-sm.jpg` keeps phones fast; skipping it just means phones load the big file).
 2. add an entry to `PRJ` in `js/data.js`; filter tags go in `g` (ux, web, brand, poster, social, school, personal).
 3. add a matching entry to `SIMPLE` (one artwork) or `CASES` (full case study).
+
+## cache
+the stylesheet and scripts are linked with `?v=2`. github pages tells browsers to hold onto those
+files for about ten minutes, so after changing css or js bump that number in `index.html`
+(`?v=3`, `?v=4` …) and the change shows up on the next normal refresh instead of ten minutes later.
