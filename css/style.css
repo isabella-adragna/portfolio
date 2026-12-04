@@ -187,3 +187,6 @@ figcaption{margin-top:.5rem}
 
 /* hero centered */
 .hero-g{grid-template-columns:1fr;justify-items:center;text-align:center}.hero h1{max-width:15ch}.hero .lede{margin-inline:auto}.hero .tools{justify-content:center}
+
+/* subheaders: instrument serif, upright (h1 + wordmark stay italic) */
+h2.disp,h3.disp{font-style:normal}
