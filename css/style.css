@@ -97,7 +97,9 @@ section.pg{padding:clamp(2.5rem,6vw,4.5rem) 0}
 .tile:hover .tg,.tile:focus-visible .tg,.tile.on .tg{border-color:var(--ac);box-shadow:var(--sh)}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px)}.tile:hover .th img.m{transform:scale(1.07)}
 .tile.poster .th img.m,.stage.poster .sg img.m{object-fit:cover;object-position:center 30%}
-@media(max-width:991px){.gal{grid-template-columns:1fr}.stage{display:none}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tablet and phone: the split view stacks. the big preview keeps its job as the featured project
+   for whichever filter is active, and the index runs underneath it. */
+@media(max-width:991px){.gal{grid-template-columns:1fr;gap:1.6rem}.stage{position:static}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.idx{grid-template-columns:1fr}}
 
 /* ===== about ===== */
@@ -197,3 +199,61 @@ h2.disp,h3.disp{font-style:normal}
 
 /* mobile: stack the contact rows instead of pinning values to the right edge */
 @media(max-width:575px){.ct dl>div{display:grid;gap:.1rem;justify-items:start}.ct dd{overflow-wrap:anywhere}}
+
+/* ===== mobile hero =====
+   same centred editorial composition as desktop, sized so the headline keeps its weight
+   without eating the whole first screen. balance stops the orphaned last word. */
+@media(max-width:575px){
+ .hero{padding:1.25rem 0 .5rem}
+ .hero h1{font-size:clamp(1.95rem,9.2vw,2.6rem);max-width:17ch;line-height:1.06;text-wrap:balance}
+ .hero .lede{font-size:1rem;max-width:33ch;margin:1.1rem auto 1.4rem;text-wrap:pretty}
+ .hero .tools{gap:.6rem}
+ section.pg{padding:2rem 0}
+ .pg .ttl{margin-bottom:1.6rem}
+}
+
+/* ===== touch feedback =====
+   phones get no hover, so the lift and glow happen on press instead. */
+@media(hover:none){
+ .card:active{transform:scale(1.03) rotate(-1deg);z-index:5}
+ .card:nth-child(even):active{transform:scale(1.03) rotate(1deg)}
+ .card:active .face{box-shadow:0 18px 36px #0006;border-color:var(--tx2)}
+ .card:active .arrow{transform:translate(3px,-3px) scale(1.15);color:var(--ac)}
+ .tile:active{transform:translateY(-3px)}
+ .tile:active .tg{border-color:var(--ac);box-shadow:var(--sh)}
+ .stage:active .go{color:var(--ac);transform:translateX(4px)}
+ .btn:active{transform:translateY(1px)}
+ .pol:active{filter:brightness(1.06)}
+}
+
+/* ===== phone layout tuning ===== */
+@media(max-width:575px){
+ /* featured card: title block, then the open link under it, instead of a squeezed row */
+ .sm{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.9rem 1rem}
+ .sm h2{font-size:1.35rem}
+ /* polaroids stay big and hand-held rather than becoming thumbnails */
+ .stack{height:clamp(420px,110vw,560px)}
+ .pol{width:min(64vw,268px)}
+ .pol span{font-size:1.5rem}
+ /* contact: one full-width target to send */
+ .cf .tools{display:block}
+ #send{width:100%;justify-content:center}
+}
+/* collapsible contents on tablet and phone: give the summary a visible affordance and a real tap target */
+@media(max-width:991px){
+ .toc{border:1px solid var(--ln);border-radius:8px;background:var(--s2)}
+ .toc summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0;padding:.85rem 1rem;min-height:44px}
+ .toc summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+ .toc[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+ .toc nav{border-left:0;border-top:1px solid var(--ln);padding:.4rem 0 .6rem}
+ .toc a{padding:.6rem 1rem;border-left:0;border-right:2px solid transparent}
+ .toc a[aria-current]{border-right-color:var(--ac);background:var(--card)}
+}
+/* image sets swipe sideways on a phone instead of stacking into a tall column */
+@media(max-width:575px){
+ .hset{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:.8rem;scrollbar-width:none}
+ .hset::-webkit-scrollbar{display:none}
+ .hset img{flex:0 0 82%;scroll-snap-align:center;width:auto;height:auto;max-height:62vh;aspect-ratio:auto;object-fit:contain;border-radius:4px}
+}
+/* keep the whole fanned stack inside the screen so no polaroid gets clipped */
+@media(max-width:575px){.pol:nth-child(1){--x:-6%}.pol:nth-child(3){--x:6%}}

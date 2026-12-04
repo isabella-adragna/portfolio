@@ -40,13 +40,26 @@ const Stars=(()=>{
    const q=Math.abs(t.ox-tx)+Math.abs(t.oy-ty)+Math.abs(t.rot-tr)*10+Math.abs(t.sc-ts)*10+Math.abs(t.br-tb)>.02;
    if(!q&&!hv){t.ox=t.oy=t.rot=t.br=0;t.sc=1;t.on=false}else{t.on=true;moving=true}}
   draw();if(moving)requestAnimationFrame(tick);else running=false}
- function kick(){if(!running){running=true;requestAnimationFrame(tick)}}
+ function kick(){if(document.hidden){draw();return}if(!running){running=true;requestAnimationFrame(tick)}}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&H){H=null;for(const t of inst){t.ox=t.oy=t.rot=t.br=0;t.sc=1;t.on=false}draw()}});
  function pick(x,y){ /* smallest star whose own silhouette contains the pointer; the current star keeps a small tolerance so edges don't flicker */
   if(H&&hitTol(H.s,x-H.x,y-H.y))return H;
   for(const t of inst)if(hit(t.s,x-t.x,y-t.y))return t;return null}
  if(!RM&&CAN_HOVER)addEventListener('pointermove',e=>{const h=pick(e.clientX,e.clientY);if(h!==H){H=h;kick()}});
+ /* touch: a finger has no hover, so a tap lifts the nearest star for a moment. a drag is a scroll, never a tap. */
+ const near=(x,y)=>{let best=null,bd=46*46;for(const t of inst){if(hit(t.s,x-t.x,y-t.y))return t;
+   const dx=t.cx-x,dy=t.cy-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=t}}return best};
+ if(!RM&&!CAN_HOVER){let sx=0,sy=0,st=0,tm=null;
+  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;st=performance.now()},{passive:true});
+  addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;
+   if(Math.abs(e.clientX-sx)>12||Math.abs(e.clientY-sy)>12||performance.now()-st>500)return;
+   const t=near(e.clientX,e.clientY);if(!t)return;clearTimeout(tm);H=t;kick();
+   tm=setTimeout(()=>{H=null;kick()},620)},{passive:true});}
  root.addEventListener('mouseleave',()=>{if(H){H=null;kick()}});
- let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+ let rt,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{
+  /* phones fire resize as the address bar slides away; relaying out the whole field for that is wasteful and makes the stars jump */
+  if(innerWidth===lw&&Math.abs(innerHeight-lh)<140)return;
+  clearTimeout(rt);rt=setTimeout(()=>{lw=innerWidth;lh=innerHeight;layout()},150)});
  Promise.all(spr.map(i=>i.decode().catch(()=>{}))).then(()=>{ready=true;recolor()});
  return{init:layout,recolor,setMult(m){mult=m;draw()},get list(){return inst}}})();
 Stars.init();
