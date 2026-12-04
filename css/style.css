@@ -151,7 +151,7 @@ form.cf{display:grid;gap:1.6rem}
 #dock a{--s:1;position:relative;display:grid;place-items:center;width:48px;height:48px;text-decoration:none;font-size:1.5rem;transform:scale(var(--s));transform-origin:bottom;transition:transform .18s cubic-bezier(.3,1.4,.6,1);color:var(--tx)}
 #dock a::after{content:attr(data-l);position:absolute;bottom:115%;left:50%;translate:-50% 6px;background:var(--ac);color:#181818;font:400 .72rem var(--ui);border-radius:999px;padding:.18rem .6rem;opacity:0;pointer-events:none;white-space:nowrap;transition:.2s}
 #dock a:hover::after,#dock a:focus-visible::after{opacity:1;translate:-50% 0}
-#dock a::before{content:"✦";position:absolute;bottom:-9px;font-size:.55rem;color:var(--ac);opacity:0;transform:scale(0);transition:.4s cubic-bezier(.3,1.8,.6,1)}
+#dock a::before{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:0;transform:scale(0);transition:.4s cubic-bezier(.3,1.8,.6,1)}
 #dock a[aria-current=true]::before{opacity:1;transform:scale(1)}
 @media(max-width:767px){#dock a{width:42px;height:42px;font-size:1.3rem}}
 #egg{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000d;font:italic clamp(2rem,8vw,5rem) var(--disp);color:var(--ac);text-align:center;padding:2rem}

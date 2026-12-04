@@ -109,7 +109,7 @@ function renderSimple(id){const p=PRJ.find(x=>x.id===id),d=SIMPLE[id];
  ${d.p.map(x=>`<p class="cs-lede" style="margin:0 0 1rem">${x}</p>`).join('')}<div class="poster">${d.img.map(x=>fig(x[0],x[1])).join('')}</div>${pn(id)}</div>`;zoomInit($('#case'))}
 
 /* ===== router ===== */
-const VIEWS=['home','projects','about','resume','contact'],TT={home:'designer / developer',projects:'projects',about:'about',resume:'résumé',contact:'contact'};
+const VIEWS=['home','projects','about','resume','contact'],TT={home:'portfolio',projects:'projects',about:'about',resume:'résumé',contact:'contact'};
 const MULT={home:1,projects:.75,about:.75,contact:.8,resume:.5,case:.5};
 let last=null;
 function route(){let h=location.hash.slice(1)||'home';const isP=PRJ.some(p=>p.id===h),v=isP?'case':(VIEWS.includes(h)?h:'home');
