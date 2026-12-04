@@ -190,3 +190,4 @@ figcaption{margin-top:.5rem}
 
 /* subheaders: instrument serif, upright (h1 + wordmark stay italic) */
 h2.disp,h3.disp{font-style:normal}
+#dock a svg{width:26px;height:26px;display:block}@media(max-width:767px){#dock a svg{width:23px;height:23px}}
