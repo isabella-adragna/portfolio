@@ -187,6 +187,3 @@ figcaption{margin-top:.5rem}
 
 /* hero centered */
 .hero-g{grid-template-columns:1fr;justify-items:center;text-align:center}.hero h1{max-width:15ch}.hero .lede{margin-inline:auto}.hero .tools{justify-content:center}
-
-/* subheaders: instrument sans (h1 + wordmark stay instrument serif) */
-h2.disp,h3.disp,.rs h2{font-family:var(--ui);font-style:normal;font-weight:500;letter-spacing:-.015em;line-height:1.15}
