@@ -7,7 +7,7 @@ const PRJ=[
 {id:'clay-date',t:'the clay date',c:'web + brand design · figma, photoshop',g:'ux web brand',y:'2026',th:['clay_mock','clay_poster'],kind:'case',home:1},
 {id:'tiramisu',t:'tiramisu',c:'design + front-end · figma, html/css',g:'ux web',y:'2026',th:['tira_v2','tira_v1'],kind:'case',home:1},
 {id:'colombia',t:'discover colombia',c:'design + front-end · figma, html/css (in progress)',g:'web school',y:'2026',th:['col_a','col_b'],kind:'case'},
-{id:'bingo',t:'bingo!',c:'brand + logo design · illustrator',g:'brand school',y:'2026',th:['bingo_a','bingo_b'],kind:'case',home:1},
+{id:'bingo',t:'bingo!',c:'brand + logo design · illustrator',g:'brand school',y:'2026',th:['bingo_th','bingo_a'],kind:'case',home:1},
 {id:'birthday-card',t:'birthday card',c:'card design · print',g:'poster',y:'2026',th:['bd1'],kind:'simple'},
 {id:'vaccines',t:'a guide to vaccines',c:'social media design · photoshop',g:'social school',y:'2025',th:['vax1'],kind:'simple'},
 {id:'cranes',t:'cranes for kids',c:'promo design · canva',g:'social poster',y:'2026',th:['cranes'],kind:'simple',poster:1},
