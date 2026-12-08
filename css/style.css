@@ -357,3 +357,18 @@ h2.disp,h3.disp{font-style:normal}
 .shots .nav button:hover:not(:disabled){background:var(--ac);color:#181818;border-color:var(--ac)}
 .shots .nav button:disabled{opacity:.35;cursor:default}
 @media (max-width:600px){.shots .nav{display:none}}
+
+/* ===== scrollable page frames ===== */
+.shots.pages figure{width:clamp(260px,78vw,480px)}
+.scrn{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--paper)}
+.scrn .chrome{display:flex;align-items:center;gap:.4rem;padding:.5rem .6rem;background:#EFECE5;border-bottom:1px solid #00000014}
+.scrn .chrome i{display:block;width:9px;height:9px;border-radius:50%;background:#E08A78;flex:0 0 auto}
+.scrn .chrome i:nth-child(2){background:#E6BE63}.scrn .chrome i:nth-child(3){background:#92BE86}
+.scrn .chrome span{flex:1;margin-left:.35rem;background:#F9F9F4;border:1px solid #0000001f;border-radius:999px;
+ padding:.12rem .6rem;font:400 .62rem/1.6 var(--dot);color:#7a7a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scrn .vp{height:clamp(300px,52vh,440px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff}
+.scrn .vp::-webkit-scrollbar{width:7px}
+.scrn .vp::-webkit-scrollbar-thumb{background:#0000002e;border-radius:99px}
+.scrn .vp .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.scrn .vp img{display:block;width:100%;height:auto}
+.shots.pages figcaption{margin-top:.55rem}
