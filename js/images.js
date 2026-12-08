@@ -49,7 +49,8 @@ const IMG={
  "yourhouse": "assets/images/yourhouse.jpg",
  "col_home": "assets/images/col_home.jpg",
  "col_wf_home": "assets/images/col_wf_home.jpg",
- "col_wf_itin": "assets/images/col_wf_itin.jpg"
+ "col_wf_itin": "assets/images/col_wf_itin.jpg",
+ "bingo_logo": "assets/images/bingo_logo.jpg"
 };
 
 const IMG_SM={
@@ -101,7 +102,8 @@ const IMG_SM={
  "yourhouse": "assets/images/yourhouse-sm.jpg",
  "col_home": "assets/images/col_home-sm.jpg",
  "col_wf_home": "assets/images/col_wf_home-sm.jpg",
- "col_wf_itin": "assets/images/col_wf_itin-sm.jpg"
+ "col_wf_itin": "assets/images/col_wf_itin-sm.jpg",
+ "bingo_logo": "assets/images/bingo_logo-sm.jpg"
 };
 
-const DIM={"bd1": [1128, 798], "bd2": [1128, 798], "bingo_a": [1400, 1082], "bingo_b": [1400, 1082], "blossoms": [1000, 1294], "bw_comb": [1016, 600], "bw_final": [1117, 1367], "clay_logo": [800, 225], "clay_mock": [1400, 824], "clay_new": [1400, 1045], "clay_old": [700, 640], "clay_palette": [1000, 509], "clay_poster": [345, 467], "clay_web": [906, 738], "cm_ev": [1400, 824], "cm_home": [1400, 824], "cm_par": [1400, 824], "cm_pot": [1400, 824], "col_a": [1400, 1156], "col_b": [1400, 1156], "cranes": [1000, 1294], "drum_eagle": [700, 697], "drum_head": [1100, 262], "dsj": [900, 1350], "hole": [900, 1164], "k_cal": [900, 989], "k_dash": [900, 986], "k_prof": [500, 1010], "k_set": [900, 966], "klutch_logo": [403, 433], "klutch_screens": [615, 669], "modelun": [989, 1280], "moveon": [900, 1164], "openwide": [900, 1164], "powerup": [1100, 733], "tira_v1": [906, 753], "tira_v2": [906, 719], "tpl1": [1100, 491], "tpl2": [1100, 495], "tplmod": [1100, 572], "vax1": [900, 900], "vax2": [900, 900], "vax3": [900, 900], "vax4": [900, 900], "vax5": [900, 900], "yourhouse": [1000, 1248], "col_home": [816, 1900], "col_wf_home": [816, 1900], "col_wf_itin": [708, 1900]};
+const DIM={"bd1": [1128, 798], "bd2": [1128, 798], "bingo_a": [1400, 1082], "bingo_b": [1400, 1082], "blossoms": [1000, 1294], "bw_comb": [1016, 600], "bw_final": [1117, 1367], "clay_logo": [800, 225], "clay_mock": [1400, 824], "clay_new": [1400, 1045], "clay_old": [700, 640], "clay_palette": [1000, 509], "clay_poster": [345, 467], "clay_web": [906, 738], "cm_ev": [1400, 824], "cm_home": [1400, 824], "cm_par": [1400, 824], "cm_pot": [1400, 824], "col_a": [1400, 1156], "col_b": [1400, 1156], "cranes": [1000, 1294], "drum_eagle": [700, 697], "drum_head": [1100, 262], "dsj": [900, 1350], "hole": [900, 1164], "k_cal": [900, 989], "k_dash": [900, 986], "k_prof": [500, 1010], "k_set": [900, 966], "klutch_logo": [403, 433], "klutch_screens": [615, 669], "modelun": [989, 1280], "moveon": [900, 1164], "openwide": [900, 1164], "powerup": [1100, 733], "tira_v1": [906, 753], "tira_v2": [906, 719], "tpl1": [1100, 491], "tpl2": [1100, 495], "tplmod": [1100, 572], "vax1": [900, 900], "vax2": [900, 900], "vax3": [900, 900], "vax4": [900, 900], "vax5": [900, 900], "yourhouse": [1000, 1248], "col_home": [1107, 2576], "col_wf_home": [1107, 2576], "col_wf_itin": [960, 2576], "bingo_logo": [1438, 470]};

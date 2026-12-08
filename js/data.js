@@ -80,12 +80,12 @@ const CASES={
  {t:'next: building it by hand',p:['the next step is turning one of these directions into a working site, written by hand in html and css. as with the tiramisu site, the decisions in the style tile, like color, type, buttons, and patterns, carry directly into the code.','i’ll update this page with the finished site.']}]},
 
 'bingo':{title:'bingo!',sub:'app identity',cat:'app identity / visual design',year:'2026',
- hero:{k:'bingo_a',a:'bingo! logo and logo variations'},
+ hero:{k:'bingo_logo',a:'the bingo! wordmark in black'},
  intro:'a logo and brand identity for a concept app, made for my dmd1102 class. branding and logo design were done entirely by me.',
  facts:[['my role','branding and logo design (solo)'],['timeline','2026, dmd1102'],['tools','adobe illustrator']],
  sec:[
  {t:'the concept',p:['bingo! is a concept for an app i would possibly make. the logo has a small robot-like icon, so i imagined either a matchmaking app for friends or something with a companion.','i wanted the logo to feel fun, vibrant, and welcoming, and made it simple and scalable instead of intricate, with a cute, simple avatar.']},
- {t:'logo and variations',p:['the main mark is a doodle and retro-style wordmark with the robot icon. variations in purple, blue, orange, black, and gray cover the full wordmark, the robot icon, the “b,” and “go!,” along with app icon options.'],p2:['the full sheet above shows the primary wordmark, every color variation, and the nine app icon options.']},
+ {t:'logo and variations',p:['the main mark is a doodle and retro-style wordmark with the robot icon. variations in purple, blue, orange, black, and gray cover the full wordmark, the robot icon, the “b,” and “go!,” along with app icon options.'],p2:['the full sheet above shows the primary wordmark, every color variation, and the nine app icon options.'],img:[['bingo_a','the bingo! logo sheet: the wordmark, colour and lockup variations, and app icon variations','logo, colour variations, and app icons']]},
  {t:'color and type',p:['the colors are dark but vibrant, so they stand out and feel playful and welcoming. black, gray, and white keep the brand versatile across products. the typefaces are Urbana, Neue Haas Grotesk, and Tw Cen MT: decorative ones for recognition and simple ones for readability on different screen sizes.'],img:[['bingo_b','bingo! typefaces, color palette, and mockups on a business card, smartwatch, and tote bag','typefaces, palette, and mockups']]}]}};
 
 Object.assign(SIMPLE,{
