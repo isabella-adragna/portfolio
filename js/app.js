@@ -130,7 +130,12 @@ const fig=(k,a,c)=>`<figure><button class="zoom" type="button" data-k="${k}" dat
 const ORDER=PRJ.map(p=>p.id);
 function pn(id){const i=ORDER.indexOf(id),pv=PRJ[(i-1+ORDER.length)%ORDER.length],nx=PRJ[(i+1)%ORDER.length];
  return`<nav class="cs-nav" aria-label="previous and next project"><a href="#${pv.id}"><span class="lbl">previous</span><br><span class="disp">← ${pv.t}</span></a><a class="r" href="#${nx.id}"><span class="lbl">next</span><br><span class="disp">${nx.t} →</span></a></nav>`}
-function zoomInit(c){$$('.zoom',c).forEach(b=>b.onclick=()=>{zoomOff();LBI.src=IMG[b.dataset.k];LBI.alt=b.dataset.a;lb.showModal()})}
+function shotsInit(c){$$('.shots',c).forEach(w=>{const tr=$('.track',w);
+ const upd=()=>{const max=tr.scrollWidth-tr.clientWidth-2;$$('.nav button',w).forEach(b=>
+  b.disabled=b.dataset.d==='-1'?tr.scrollLeft<=2:tr.scrollLeft>=max)};
+ $$('.nav button',w).forEach(b=>b.onclick=()=>{const step=tr.clientWidth*.8;tr.scrollBy({left:step*(+b.dataset.d),behavior:'smooth'})});
+ tr.addEventListener('scroll',upd,{passive:true});upd()})}
+function zoomInit(c){shotsInit(c);$$('.zoom',c).forEach(b=>b.onclick=()=>{zoomOff();LBI.src=IMG[b.dataset.k];LBI.alt=b.dataset.a;lb.showModal()})}
 function renderCase(id){const c=CASES[id],S=c.sec.map((s,i)=>({...s,id:'s'+i,n:String(i+1).padStart(2,'0')}));
  const hero=c.hero.set?`<div class="hset">${c.hero.set.map(k=>pic(k)).join('')}</div><span class="vh">${c.hero.a}</span>`:fig(c.hero.k,c.hero.a);
  $('#case').innerHTML=`<div class="prog" id="prog"></div><div class="wrap"><a class="back" href="#projects">← projects</a></div><div class="cs-hero">${hero}</div>
@@ -139,7 +144,7 @@ function renderCase(id){const c=CASES[id],S=c.sec.map((s,i)=>({...s,id:'s'+i,n:S
  <dl class="facts">${c.facts.map(f=>`<div><dt class="lbl">${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
  <div class="tools">${(c.links||[]).map(l=>`<a class="btn" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>
  <div class="cs-grid"><details class="toc" open><summary class="lbl">on this page</summary><nav aria-label="on this page">${S.map(s=>`<a href="#${s.id}" data-t="${s.id}">${s.t}</a>`).join('')}</nav></details><div>
- ${S.map(s=>`<section class="cs-sec" id="${s.id}"><span class="n">${s.n}</span><h2 class="disp">${s.t}</h2>${s.tags?s.tags.map(t=>`<span class="tag${t[1]?' done':''}">${t[0]}</span>`).join(''):''}${(s.p||[]).map(x=>`<p>${x}</p>`).join('')}${s.stat?`<div class="stat"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>`:''}${s.ulh?`<p><strong>${s.ulh}:</strong></p>`:''}${s.ul?`<ul>${s.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(s.p2||[]).map(x=>`<p>${x}</p>`).join('')}${s.board||''}${s.cmp?`<div class="cmp">${s.cmp.map(x=>fig(x[0],x[1],x[2])).join('')}</div>`:''}${(s.img||[]).map(x=>fig(x[0],x[1],x[2])).join('')}</section>`).join('')}
+ ${S.map(s=>`<section class="cs-sec" id="${s.id}"><span class="n">${s.n}</span><h2 class="disp">${s.t}</h2>${s.tags?s.tags.map(t=>`<span class="tag${t[1]?' done':''}">${t[0]}</span>`).join(''):''}${(s.p||[]).map(x=>`<p>${x}</p>`).join('')}${s.stat?`<div class="stat"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>`:''}${s.ulh?`<p><strong>${s.ulh}:</strong></p>`:''}${s.ul?`<ul>${s.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(s.p2||[]).map(x=>`<p>${x}</p>`).join('')}${s.board||''}${s.shots?`<div class="shots${s.shotsWide?' wide':''}"><div class="nav"><button type="button" data-d="-1" aria-label="scroll screens left">←</button><button type="button" data-d="1" aria-label="scroll screens right">→</button></div><div class="track">${s.shots.map(x=>fig(x[0],x[1],x[2])).join('')}</div></div>`:''}${s.cmp?`<div class="cmp">${s.cmp.map(x=>fig(x[0],x[1],x[2])).join('')}</div>`:''}${(s.img||[]).map(x=>fig(x[0],x[1],x[2])).join('')}</section>`).join('')}
  ${pn(id)}</div></div></div>`;
  const cs=$('#case');zoomInit(cs);
  if(innerWidth<992)$('.toc',cs).open=false;
