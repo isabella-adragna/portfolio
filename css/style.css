@@ -396,3 +396,5 @@ h2.disp,h3.disp{font-style:normal}
 @media(max-width:991px){
  header.top{background:linear-gradient(var(--bg) 58%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding-bottom:1rem}
 }
+/* case studies read as long-form, so the column is narrower than the site wrap */
+@media(min-width:992px){.wrap.cs{width:min(1020px,100% - 2.5rem)}}
