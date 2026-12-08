@@ -155,7 +155,7 @@ function renderCase(id){const c=CASES[id],S=c.sec.map((s,i)=>({...s,id:'s'+i,n:S
 function renderSimple(id){const p=PRJ.find(x=>x.id===id),d=SIMPLE[id];
  $('#case').innerHTML=`<div class="prog" id="prog"></div><div class="wrap simple"><a class="back" href="#projects">← projects</a><p class="lbl">${p.c}${p.y?' · '+p.y:''}</p><h1 class="disp" style="font-size:clamp(2rem,4.4vw,3rem);margin:.4rem 0 1rem">${p.t}</h1>
  <dl class="facts"><div><dt class="lbl">medium</dt><dd>${d.medium}</dd></div><div><dt class="lbl">type</dt><dd>${d.type}</dd></div>${p.y?`<div><dt class="lbl">year</dt><dd>${p.y}</dd></div>`:''}</dl>
- ${d.p.map(x=>`<p class="cs-lede" style="margin:0 0 1rem">${x}</p>`).join('')}<div class="poster">${d.img.map(x=>fig(x[0],x[1])).join('')}</div>${pn(id)}</div>`;zoomInit($('#case'))}
+ ${d.p.map(x=>`<p class="cs-lede" style="margin:0 0 1rem">${x}</p>`).join('')}${d.carousel?`<div class="shots sq"><div class="nav"><button type="button" data-d="-1" aria-label="scroll slides left">←</button><button type="button" data-d="1" aria-label="scroll slides right">→</button></div><div class="track">${d.img.map(x=>fig(x[0],x[1],x[2])).join('')}</div></div>`:`<div class="poster">${d.img.map(x=>fig(x[0],x[1])).join('')}</div>`}${pn(id)}</div>`;zoomInit($('#case'))}
 
 /* ===== router ===== */
 const VIEWS=['home','projects','about','resume','contact'],TT={home:'portfolio',projects:'projects',about:'about',resume:'résumé',contact:'contact'};

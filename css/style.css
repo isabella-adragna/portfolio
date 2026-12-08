@@ -375,3 +375,4 @@ h2.disp,h3.disp{font-style:normal}
 .shots.pages.solo figure{width:min(100%,560px)}
 .shots.pages.solo .track{scroll-snap-type:none;overflow-x:visible;padding-bottom:0}
 .shots.pages.solo .vp{height:clamp(340px,62vh,520px)}
+.shots.sq figure{width:clamp(230px,66vw,340px)}
