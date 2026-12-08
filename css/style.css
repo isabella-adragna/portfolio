@@ -318,3 +318,22 @@ h2.disp,h3.disp{font-style:normal}
 }
 
 .pol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+
+/* ===== ideation boards (recreated whiteboard artefacts) ===== */
+.board{background:var(--paper);border:1px solid var(--ln);border-radius:14px;padding:clamp(1rem,3vw,1.6rem);margin:1.6rem 0;color:#1b1b1b}
+.board .bh{font:400 .78rem/1.4 var(--dot);letter-spacing:.04em;text-transform:uppercase;color:#6b6b6b;margin:0 0 .75rem}
+.board .grp+.grp{margin-top:1.15rem;padding-top:1.15rem;border-top:1px dashed #0000002e}
+.notes{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.note{flex:1 1 158px;min-width:148px;max-width:252px;padding:.75rem .8rem;border-radius:3px;font:500 .8rem/1.45 var(--ui);color:#1a1a1a;box-shadow:0 2px 5px #00000026}
+.note.b{background:#9EC3F3}.note.g{background:#8BD7A3}.note.r{background:#F3A3A1}
+.note.w{background:#ECECEC}.note.p{background:#BBAAF0}.note.k{background:#F6A7DF}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(.7rem,2vw,1.4rem);align-items:start}
+.flow .arw{font-size:1.5rem;color:#6b6b6b;line-height:1;text-align:center;align-self:center}
+.flow .col .bh{margin-bottom:.6rem}
+.flow .notes{flex-direction:column;flex-wrap:nowrap;gap:.7rem}
+.flow .note{flex:0 0 auto;max-width:none;min-width:0}
+@media (max-width:720px){
+ .flow{grid-template-columns:1fr}
+ .flow .arw{transform:rotate(90deg);margin:.2rem 0}
+ .note{flex-basis:100%;max-width:none}
+}
