@@ -165,7 +165,7 @@ form.cf{display:grid;gap:1.6rem}
 .hset{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;background:var(--card);border:1px solid var(--ln);padding:1rem}.hset img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .cs{padding:1.5rem 0 4rem}.cs h1{font-size:clamp(2rem,4.4vw,3rem);margin:.4rem 0 1rem}.cs h1 span{color:var(--tx2);font-size:.5em}
 .cs-lede{max-width:42rem;font-size:1.1rem;color:var(--tx2)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem 2rem;border-top:1px solid var(--tx);padding-top:1rem;margin:2.2rem 0}.facts dd{margin:.2rem 0 0;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem 2rem;border-top:1px solid var(--tx);padding-top:1rem;margin:2.2rem 0 1.25rem}.facts dd{margin:.2rem 0 0;font-size:.95rem}
 .cs-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:3rem;align-items:start;margin-top:2rem}
 .toc{position:sticky;top:70px}.toc summary{cursor:pointer;margin-bottom:.8rem;list-style:none}.toc nav{display:flex;flex-direction:column;border-left:1px solid var(--ln)}
 .toc a{font-size:.85rem;text-decoration:none;color:var(--tx2);padding:.35rem .8rem;margin-left:-1px;border-left:2px solid transparent;transition:color .2s,border-color .2s}.toc a:hover{color:var(--tx)}.toc a[aria-current]{color:var(--tx);border-left-color:var(--ac)}
