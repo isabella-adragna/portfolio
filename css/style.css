@@ -378,3 +378,21 @@ h2.disp,h3.disp{font-style:normal}
 .shots.sq figure{width:clamp(230px,66vw,340px)}
 .shots .track{scrollbar-width:none;-ms-overflow-style:none}
 .shots .track::-webkit-scrollbar{display:none}
+
+/* ===== responsive sizing pass ===== */
+/* keep a horizontal scroller from inflating its grid track */
+@media(max-width:991px){.cs-grid{grid-template-columns:minmax(0,1fr)}}
+.shots,.shots .track{min-width:0;max-width:100%}
+.cs-sec,.cs-body,.simple{min-width:0}
+
+/* no single figure should overflow the screen vertically */
+.zoom{width:fit-content;max-width:100%;margin-inline:auto}
+.zoom img{max-height:76vh;width:auto;max-width:100%}
+/* carousel cards and scrollable page frames keep their own sizing */
+.shots figure .zoom,.scrn .vp .zoom{width:100%;margin-inline:0}
+.shots figure .zoom img{max-height:none;width:100%}
+.scrn .vp .zoom img{max-height:none;width:100%}
+/* on narrow screens the content runs full width under the sticky wordmark */
+@media(max-width:991px){
+ header.top{background:linear-gradient(var(--bg) 58%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding-bottom:1rem}
+}
