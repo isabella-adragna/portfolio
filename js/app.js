@@ -104,13 +104,33 @@ dk.addEventListener('pointerleave',()=>L.forEach(a=>a.style.setProperty('--s',1)
 $('#dl').href='assets/Isabella_Adragna_Resume_2026-27.pdf';
 
 /* ===== case studies ===== */
-const lb=document.createElement('dialog');lb.id='lb';lb.setAttribute('aria-label','enlarged image');lb.innerHTML='<button type="button" aria-label="close image">✕</button><img alt="">';document.body.append(lb);
-lb.onclick=()=>lb.close();$('button',lb).onclick=e=>{e.stopPropagation();lb.close()};
+const lb=document.createElement('dialog');lb.id='lb';lb.setAttribute('aria-label','enlarged image');lb.innerHTML='<button type="button" aria-label="close image">✕</button><div class="lbw"><img alt=""></div><p class="lbl lbh"></p>';document.body.append(lb);
+lb.onclick=e=>{if(e.target===lb)lb.close()};$('button',lb).onclick=e=>{e.stopPropagation();lb.close()};
+/* ===== magnifier =====
+   the enlarged image zooms where you point. on a mouse that is hover; on a touch screen a tap
+   turns the zoom on and a drag moves it around. */
+const LBI=$('img',lb),LBW=$('.lbw',lb),LBH=$('.lbh',lb),LBZ=2.6;
+$('.lbh',lb).textContent=CAN_HOVER?'move over the image to zoom':'tap to zoom, drag to move';
+const at=e=>{const r=LBI.getBoundingClientRect();
+ LBI.style.transformOrigin=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100))+'% '+Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100))+'%'};
+const zoomOff=()=>{LBI.style.transform='';LBI.classList.remove('z')};
+const zoomOn=e=>{at(e);LBI.style.transform='scale('+LBZ+')';LBI.classList.add('z')};
+if(CAN_HOVER){
+ LBW.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;zoomOn(e)});
+ LBW.addEventListener('pointerleave',zoomOff);
+}else{
+ let drag=false;
+ LBW.addEventListener('pointerdown',e=>{drag=LBI.classList.contains('z');if(drag)at(e)},{passive:true});
+ LBW.addEventListener('pointermove',e=>{if(drag)at(e)},{passive:true});
+ LBW.addEventListener('pointerup',e=>{drag=false;LBI.classList.contains('z')?zoomOff():zoomOn(e)},{passive:true});
+}
+LBW.addEventListener('click',e=>e.stopPropagation());
+lb.addEventListener('close',zoomOff);
 const fig=(k,a,c)=>`<figure><button class="zoom" type="button" data-k="${k}" data-a="${a}" aria-label="enlarge image: ${a}">${pic(k,'',a)}</button>${c?`<figcaption class="lbl">${c}</figcaption>`:''}</figure>`;
 const ORDER=PRJ.map(p=>p.id);
 function pn(id){const i=ORDER.indexOf(id),pv=PRJ[(i-1+ORDER.length)%ORDER.length],nx=PRJ[(i+1)%ORDER.length];
  return`<nav class="cs-nav" aria-label="previous and next project"><a href="#${pv.id}"><span class="lbl">previous</span><br><span class="disp">← ${pv.t}</span></a><a class="r" href="#${nx.id}"><span class="lbl">next</span><br><span class="disp">${nx.t} →</span></a></nav>`}
-function zoomInit(c){$$('.zoom',c).forEach(b=>b.onclick=()=>{$('img',lb).src=IMG[b.dataset.k];$('img',lb).alt=b.dataset.a;lb.showModal()})}
+function zoomInit(c){$$('.zoom',c).forEach(b=>b.onclick=()=>{zoomOff();LBI.src=IMG[b.dataset.k];LBI.alt=b.dataset.a;lb.showModal()})}
 function renderCase(id){const c=CASES[id],S=c.sec.map((s,i)=>({...s,id:'s'+i,n:String(i+1).padStart(2,'0')}));
  const hero=c.hero.set?`<div class="hset">${c.hero.set.map(k=>pic(k)).join('')}</div><span class="vh">${c.hero.a}</span>`:fig(c.hero.k,c.hero.a);
  $('#case').innerHTML=`<div class="prog" id="prog"></div><div class="wrap"><a class="back" href="#projects">← projects</a></div><div class="cs-hero">${hero}</div>

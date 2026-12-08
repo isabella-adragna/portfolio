@@ -7,10 +7,11 @@ const PRJ=[
 {id:'clay-date',t:'the clay date',c:'web + brand design · figma, photoshop',g:'ux web brand',y:'2026',th:['clay_mock','clay_poster'],kind:'case',home:1},
 {id:'tiramisu',t:'tiramisu',c:'design + front-end · figma, html/css',g:'ux web',y:'2026',th:['tira_v2','tira_v1'],kind:'case',home:1},
 {id:'colombia',t:'discover colombia',c:'design + front-end · figma, html/css (in progress)',g:'web school',y:'2026',th:['col_a','col_b'],kind:'case'},
-{id:'bingo',t:'bingo!',c:'brand + logo design · illustrator',g:'brand school',y:'2026',th:['bingo_th','bingo_a'],kind:'case',home:1},
+{id:'bingo',t:'bingo!',c:'brand + logo design · illustrator',g:'brand school',y:'2026',th:['bingo_th'],kind:'case',home:1},
 {id:'birthday-card',t:'birthday card',c:'card design · print',g:'poster',y:'2026',th:['bd1'],kind:'simple'},
 {id:'vaccines',t:'a guide to vaccines',c:'social media design · photoshop',g:'social school',y:'2025',th:['vax1'],kind:'simple'},
-{id:'cranes',t:'cranes for kids',c:'promo design · canva',g:'social poster',y:'2026',th:['cranes'],kind:'simple',poster:1},
+{id:'collage',t:'digital self-portrait collage',c:'digital collage · photoshop',g:'poster school',y:'2025',th:['collage'],kind:'simple'},
+ {id:'cranes',t:'cranes for kids',c:'promo design · canva',g:'social poster',y:'2026',th:['cranes'],kind:'simple',poster:1},
 {id:'drumbeats',t:'drumbeats',c:'assistant visual director · illustrator, photoshop',g:'brand',y:'2024',th:['drum_head','drum_eagle'],kind:'simple'},
 {id:'social-justice',t:'design for social justice',c:'poster design · photoshop',g:'poster school',y:'2025',th:['dsj'],kind:'simple',poster:1},
 {id:'modelun',t:'model un promo poster',c:'poster design · photoshop',g:'poster',y:'2024',th:['modelun'],kind:'simple',poster:1},
@@ -21,6 +22,7 @@ const PRJ=[
 {id:'powerup',t:'powerup',c:'packaging mockup · photoshop',g:'brand school',y:'2022',th:['powerup'],kind:'simple'}];
 
 const SIMPLE={
+ 'collage':{img:[['collage','a digital self-portrait collage: a camera screen showing the back of my head, film strips of travel photographs down the right side, and cut-out stars layered over a cloudy sky'],['collage_bdl','the collage on two screens at bradley international airport for the bdl art&music showcase'],['collage_title','the title card for the digital self portrait collage exhibition, listing the students and the instructor, ting zhou']],medium:'adobe photoshop',type:'coursework, digital media & design',p:['a digital self-portrait made from my own photographs. a camera screen sits in the middle of the frame showing the back of my head, film strips of travel pictures run down the right side, and cut-out stars sit over a cloudy sky.','built in photoshop with layering, masking, and colour work. the series was selected for the bdl art&music showcase and shown on the screens at bradley international airport.']},
 'move-on':{img:[['moveon','we have to move on poster: four black and white band portraits in film frames with the song lyrics']],medium:'adobe photoshop',type:'personal project, not commissioned',p:['a poster inspired by inhaler’s single, “we have to move on.” this is personal fan artwork, not work done for the band.']},
 'hole':{img:[['hole','hole in the ground poster with a shattered-glass effect and hand-cut letters']],medium:'adobe photoshop',type:'personal project, not commissioned',p:['a poster inspired by inhaler’s single, “hole in the ground.” this is personal fan artwork, not work done for the band.']},
 'open-wide':{img:[['openwide','open wide poster with red and blue flowers']],medium:'adobe photoshop',type:'personal project, not commissioned',p:['a poster inspired by inhaler’s third album, open wide, with a floral element taken from the cover. this is personal fan artwork, not work done for the band.']},
@@ -80,7 +82,7 @@ const CASES={
  {t:'next: building it by hand',p:['the next step is turning one of these directions into a working site, written by hand in html and css. as with the tiramisu site, the decisions in the style tile, like color, type, buttons, and patterns, carry directly into the code.','i’ll update this page with the finished site.']}]},
 
 'bingo':{title:'bingo!',sub:'app identity',cat:'app identity / visual design',year:'2026',
- hero:{k:'bingo_logo',a:'the bingo! wordmark in black'},
+ hero:{k:'bingo_th',a:'the bingo! wordmark in black'},
  intro:'a logo and brand identity for a concept app, made for my dmd1102 class. branding and logo design were done entirely by me.',
  facts:[['my role','branding and logo design (solo)'],['timeline','2026, dmd1102'],['tools','adobe illustrator']],
  sec:[
