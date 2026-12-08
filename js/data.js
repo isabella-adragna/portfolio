@@ -62,6 +62,7 @@ const CASES={
  {t:'promotional poster',p:['“make masterpieces and memories!” is a poster in the new palette, with the stacked bowls as its centerpiece.'],cmp:[['clay_poster','the clay date promotional poster in sage green, reading make masterpieces and memories','sage'],['clay_poster2','the same poster in the terracotta colourway','terracotta']]}]},
 
 'tiramisu':{title:'tiramisu',sub:'recipe website',cat:'web design / development',year:'2026',
+ links:[['visit the live site','https://dmd-static.grove.ad.uconn.edu/~dfn24006/tiramisu/']],
  hero:{k:'tira_v2',a:'tiramisu style tile, version 2'},
  intro:'a recipe website i designed in figma and coded by hand in native html and css. the style tiles below are the preliminary design assets that set the visual direction.',
  facts:[['my role','design and front-end development'],['timeline','2026'],['tools','figma, html, css']],
