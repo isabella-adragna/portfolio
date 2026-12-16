@@ -5,8 +5,8 @@ const CANVA='https://www.canva.com/design/DAG6ZGtErcM/IeQ09rGKnMs5zTeicujiTA/edi
 const PRJ=[
 {id:'klutch',t:'klutch.',c:'ux + ui design · figma',g:'ux brand school',y:'2025',th:['klutch_screens','klutch_logo'],kind:'case',home:1},
 {id:'clay-date',t:'the clay date',c:'web + brand design · figma, photoshop',g:'ux web brand',y:'2026',th:['clay_mock','clay_poster'],kind:'case',home:1},
-{id:'tiramisu',t:'tiramisu',c:'design + front-end · figma, html/css',g:'ux web',y:'2026',th:['tira_v2','tira_v1'],kind:'case',home:1},
-{id:'colombia',t:'discover colombia',c:'design + front-end · figma, html/css',g:'web school',y:'2026',th:['col_a','col_b'],kind:'case'},
+{id:'tiramisu',t:'tiramisu',c:'design + front-end · figma, html/css',g:'ux web',y:'2026',th:['tira_v2','tira_v1'],kind:'case'},
+{id:'colombia',t:'discover colombia',c:'design + front-end · figma, html/css',g:'web school',y:'2026',th:['col_hdr','col_a'],kind:'case',home:1},
 {id:'bingo',t:'bingo!',c:'brand + logo design · illustrator',g:'brand school',y:'2026',th:['bingo_th'],kind:'case',home:1},
 {id:'birthday-card',t:'birthday card',c:'card design · print',g:'poster',y:'2026',th:['bd1'],kind:'simple'},
 {id:'vaccines',t:'a guide to vaccines',c:'social media design · photoshop',g:'social school',y:'2025',th:['vax1'],kind:'simple'},
@@ -72,7 +72,7 @@ const CASES={
 
 'colombia':{title:'discover colombia',sub:'30 day travel guide website',cat:'web design / development',year:'2026',
  links:[['visit the live site','https://dmd-static.grove.ad.uconn.edu/~dfn24006/discover-colombia/'],['open the figma file','https://www.figma.com/design/jvzHZIRungM5cbHlQRm58Q/Discover-Colombia']],
- hero:{k:'col_hdr',a:'the discover colombia home page header and hero, shown in a browser window'},
+ hero:{k:'col_live',a:'the live discover colombia home page: header, hero, and the three call-to-action buttons'},
  intro:'a 30 day travel guide website for colombia. two style tiles set the visual direction, wireframes set the structure, and the homepage design brings them together. i built the site by hand in html and css for my final project.',
  glance:[['project','a day-by-day travel guide for a 30 day trip through colombia.'],['what i did','two style tiles for colour, type, photography, and ui elements, then wireframes and the homepage design.'],['status','live. four pages, written by hand in html and css.']],
  facts:[['my role','design and front-end development'],['timeline','2026'],['tools','figma, html, css']],
