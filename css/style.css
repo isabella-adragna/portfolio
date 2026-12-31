@@ -1,6 +1,6 @@
 /* ===== tokens ===== */
 :root{--bg:#181818;--s2:#1E1E1E;--card:#2A2A2A;--tx:#E8E8E8;--tx2:#A5A5A5;--ln:#383838;--ac:#A995C0;--ac2:#302839;--star:#BEBEBE;--ph:#CFCFCF;--paper:#ececec;--ink:#181818;
---disp:'Instrument Serif',Georgia,serif;--ui:'Instrument Sans',system-ui,sans-serif;--dot:'DotGothic16','Courier New',monospace;--sh:0 14px 34px #0006}
+--disp:'Space Grotesk',system-ui,sans-serif;--ui:'Inter',system-ui,sans-serif;--dot:'JetBrains Mono','Courier New',monospace;--sh:0 14px 34px #0006}
 :root[data-theme=light]{--bg:#F2F2F0;--s2:#E8E8E8;--card:#FAFAFA;--tx:#181818;--tx2:#5c5c5c;--ln:#CCC;--ac:#7d6a94;--ac2:#B5A9C4;--star:#7a7a7a;--ph:#DADAD8;--paper:#fff;--sh:0 14px 30px #0003}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -12,8 +12,8 @@ main:focus-visible,#case:focus-visible{outline:none}
 [hidden]{display:none!important}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ac);color:#181818;padding:.5rem 1rem;z-index:99}.skip:focus{left:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.disp{font-family:var(--disp);font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:1.05}
-.lbl{font:400 .8rem/1.4 var(--dot);letter-spacing:.02em;color:var(--tx2)}
+.disp{font-family:var(--disp);font-style:normal;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.lbl{font:400 .82rem/1.5 var(--ui);letter-spacing:.01em;color:var(--tx2)}
 .wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
 main,#case{position:relative;z-index:2;outline:none}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -22,7 +22,7 @@ main:not([hidden]),#case:not([hidden]){animation:fi .45s ease}
 
 /* ===== header ===== */
 header.top{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:.5rem 1.25rem}
-.mark{font:italic 1.05rem var(--disp);text-decoration:none;letter-spacing:-.02em}
+.mark{font:500 1.02rem var(--disp);text-decoration:none;letter-spacing:-.025em}
 #theme{background:none;border:0;border-radius:50%;box-shadow:none;color:var(--tx2);width:44px;height:44px;padding:0;margin-right:-10px;display:grid;place-items:center;cursor:pointer;transition:color .25s}
 #theme svg{width:19px;height:19px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 #theme:hover{color:var(--tx)}#theme:hover svg{transform:rotate(25deg) scale(1.12)}
@@ -425,3 +425,63 @@ h2.disp,h3.disp{font-style:normal}
 .live iframe{display:block;width:100%;height:100%;border:0}
 .live .cap{margin-top:.6rem;color:var(--tx2);font-size:.85rem}
 .live .cap a{color:var(--ac)}
+
+/* ============ visual language pass ============ */
+/* 1. one sans for text, serif for display; the mono becomes an accent only */
+.lbl{font:400 .82rem/1.55 var(--ui);letter-spacing:.01em;color:var(--tx2);text-wrap:pretty}
+.card .info .lbl,.tile .lbl{font-size:.8rem}
+.glance dt.lbl,.facts dt{font:500 .72rem/1.4 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--tx2)}
+
+/* 2. hero: left-aligned, compact, work visible sooner */
+.hero-g{grid-template-columns:1fr;justify-items:start;text-align:left}
+.hero h1{max-width:19ch;margin-inline:0;font-size:clamp(2.3rem,5.2vw,4.1rem)}
+.hero .lede{margin-inline:0;max-width:34rem}
+.hero .tools{justify-content:flex-start}
+.hero{padding:clamp(1.5rem,3.5vw,2.75rem) 0 clamp(1rem,2vw,1.5rem)}
+.kick{margin:0 0 1.1rem;font:400 .76rem/1.4 var(--dot);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+
+/* 3. section headings left-aligned to match the case studies */
+.ttl{text-align:left;margin-bottom:1.6rem}
+.work{margin-inline:0;width:min(1120px,100%)}
+
+/* 4. one image per card — the floating overlay was covering the work */
+.card .th .s,.work .th .s{display:none}
+.stage .sg .s{width:26%;right:4%;bottom:5%}
+
+/* 5. star field becomes texture, not pattern */
+#stars{opacity:.55}
+:root[data-theme=light] #stars{opacity:.4}
+/* project metadata moves to the sans with the rest of the text */
+.cat{font:400 .84rem/1.45 var(--ui);letter-spacing:.005em;color:var(--tx2);text-wrap:pretty}
+
+/* ============ type: space grotesk / inter / jetbrains mono ============ */
+.disp{font-family:var(--disp);font-style:normal;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.hero h1{font-weight:600;letter-spacing:-.038em;line-height:1.04}
+.hero em{font-style:normal;font-weight:700}
+h2.disp,h3.disp{font-style:normal;font-weight:600;letter-spacing:-.025em}
+.cs-sec .n,.stats .sc b{font-family:var(--disp);font-weight:600;letter-spacing:-.04em}
+body{font-family:var(--ui);letter-spacing:-.003em}
+.btn{font-family:var(--ui);font-weight:500;letter-spacing:-.005em}
+/* the mono is now an accent only: eyebrows, browser chrome, nav rails */
+.kick,.chrome span,.cs-nav .lbl{font-family:var(--dot)}
+.kick{font:500 .72rem/1.4 var(--dot);letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+
+/* ============ frosted header bar ============ */
+header.top{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid color-mix(in srgb,var(--ln) 55%,transparent);padding:.7rem clamp(1.25rem,3vw,2.25rem)}
+@supports not (background:color-mix(in srgb,red 50%,transparent)){header.top{background:var(--bg)}}
+@media(max-width:991px){header.top{background:color-mix(in srgb,var(--bg) 72%,transparent);padding-bottom:.7rem}}
+
+/* ============ site footer ============ */
+footer.site{position:relative;z-index:1;margin-top:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--ln);background:color-mix(in srgb,var(--s2) 55%,transparent);padding:clamp(2.25rem,4vw,3.25rem) 0 1.25rem}
+@supports not (background:color-mix(in srgb,red 50%,transparent)){footer.site{background:var(--s2)}}
+.ft-g{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,.7fr));gap:clamp(1.75rem,4vw,3rem)}
+.ft-brand .mark{display:block;font-size:1.05rem;color:var(--tx);margin-bottom:.7rem}
+.ft-brand p{margin:0 0 .9rem;color:var(--tx2);font-size:.92rem;max-width:34ch;line-height:1.6}
+.ft-brand .ul{font-size:.92rem;color:var(--tx)}
+.ft-col{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.ft-col .lbl{margin:0 0 .35rem;font:500 .7rem/1.4 var(--dot);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.ft-col a{color:var(--tx2);text-decoration:none;font-size:.92rem;transition:color .2s}
+.ft-col a:hover,.ft-col a:focus-visible{color:var(--ac)}
+.ft-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:clamp(2rem,4vw,2.75rem);padding-top:1.1rem;border-top:1px solid color-mix(in srgb,var(--ln) 60%,transparent);font-size:.8rem;color:var(--tx2)}
+@media(max-width:860px){.ft-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft-brand{grid-column:1/-1}}
+@media(max-width:480px){.ft-base{flex-direction:column;gap:.35rem}}

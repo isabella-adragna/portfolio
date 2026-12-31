@@ -191,3 +191,4 @@ cf.addEventListener('submit',async e=>{e.preventDefault();const bad=Object.keys(
 const K='ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightba';let buf='';
 addEventListener('keydown',e=>{buf=(buf+e.key).slice(-K.length);if(buf===K)$('#egg').style.display='grid'});
 route();
+(function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();
