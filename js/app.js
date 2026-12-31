@@ -69,7 +69,7 @@ Stars.init();
 const pic=(k,cls,alt)=>{const d=DIM[k],s=IMG_SM[k];return`<img${cls?` class="${cls}"`:''} src="${IMG[k]}"${s?` srcset="${s} 700w, ${IMG[k]} 1400w" sizes="(max-width:991px) 100vw, 760px"`:''}${d?` width="${d[0]}" height="${d[1]}"`:''} alt="${alt||''}" loading="lazy">`};
 const th=(p,full)=>{if(!p.th)return`<div class="th txt" aria-hidden="true">${p.t}</div>`;
  return`<div class="th" aria-hidden="true">${pic(p.th[0],'m')}${p.th[1]&&full!==0?pic(p.th[1],'s'):''}</div>`};
-$('#work').innerHTML=PRJ.filter(p=>p.home).map((p,i)=>`<a class="card" href="#${p.id}"><div class="face" data-n="0${i+1}"><div class="img"><span>${th(p)}</span></div><div class="info"><h3 class="disp">${p.t}</h3><span class="cat">${p.c}</span></div></div></a>`).join('');
+$('#work').innerHTML=PRJ.filter(p=>p.home).map(p=>`<a class="card" href="#${p.id}"><div class="face"><div class="img"><span>${th(p)}</span></div><div class="info"><div><h3 class="disp">${p.t}</h3><span class="cat">${p.c}</span></div><span class="arrow" aria-hidden="true">↗</span></div></div></a>`).join('');
 $$('#work .th').forEach(t=>{t.style.cssText='position:absolute;inset:0'});
 
 /* ===== projects gallery ===== */
@@ -191,4 +191,3 @@ cf.addEventListener('submit',async e=>{e.preventDefault();const bad=Object.keys(
 const K='ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightba';let buf='';
 addEventListener('keydown',e=>{buf=(buf+e.key).slice(-K.length);if(buf===K)$('#egg').style.display='grid'});
 route();
-(function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();
